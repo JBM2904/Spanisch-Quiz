@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spanischsprachige Länder – Quiz</title>
+<style>
+    body { font-family: Arial, sans-serif; background: #eef1f5; padding: 10px; max-width: 600px; margin: auto; }
+    h1 { text-align: center; font-size: 1.8em; margin-bottom: 10px; }
+    .card { background: white; padding: 20px; border-radius: 12px; box-shadow: 0 3px 10px rgba(0,0,0,0.1); margin-top: 20px; }
+    #score { text-align: center; font-size: 1.3em; font-weight: bold; margin-bottom: 10px; }
+    button { padding: 14px; margin: 10px 5px 0 0; border: none; border-radius: 8px; cursor: pointer; font-size: 1.05em; width: 100%; }
+    .check { background: #4CAF50; color: white; }
+    .next { background: #2196F3; color: white; }
+    .show { background: #ff9800; color: white; }
+    #flag { width: 100%; max-width: 260px; display: block; margin: 15px auto; border-radius: 6px; border: 1px solid #ccc; }
+    #answerInput { padding: 12px; width: 100%; font-size: 1.1em; margin-top: 10px; border-radius: 6px; border: 1px solid #ccc; }
+    #feedback { font-size: 1.2em; text-align: center; margin-top: 15px; }
+</style>
+</head>
+<body>
+
+<h1>🇪🇸 Quiz: Hauptstädte & Flaggen</h1>
+<div id="score">Punkte: 0</div>
+
+<div class="card">
+    <p id="question">Lade Frage...</p>
+    <img id="flag" style="display:none">
+    <input id="answerInput" type="text" placeholder="Deine Antwort">
+    <button class="check" onclick="checkAnswer()">Antwort prüfen</button>
+    <button class="show" onclick="showSolution()">Lösung zeigen</button>
+    <button class="next" onclick="nextQuestion()">Nächste Frage</button>
+    <p id="feedback"></p>
+</div>
+
+<script>
+const countries = [
+    { land:"Argentinien", hauptstadt:"Buenos Aires", flagge:"https://flagcdn.com/w320/ar.png" },
+    { land:"Bolivien", hauptstadt:"Sucre", flagge:"https://flagcdn.com/w320/bo.png" },
+    { land:"Chile", hauptstadt:"Santiago de Chile", flagge:"https://flagcdn.com/w320/cl.png" },
+    { land:"Kolumbien", hauptstadt:"Bogotá", flagge:"https://flagcdn.com/w320/co.png" },
+    { land:"Costa Rica", hauptstadt:"San José", flagge:"https://flagcdn.com/w320/cr.png" },
+    { land:"Kuba", hauptstadt:"Havanna", flagge:"https://flagcdn.com/w320/cu.png" },
+    { land:"Dominikanische Republik", hauptstadt:"Santo Domingo", flagge:"https://flagcdn.com/w320/do.png" },
+    { land:"Ecuador", hauptstadt:"Quito", flagge:"https://flagcdn.com/w320/ec.png" },
+    { land:"El Salvador", hauptstadt:"San Salvador", flagge:"https://flagcdn.com/w320/sv.png" },
+    { land:"Guatemala", hauptstadt:"Guatemala-Stadt", flagge:"https://flagcdn.com/w320/gt.png" },
+    { land:"Honduras", hauptstadt:"Tegucigalpa", flagge:"https://flagcdn.com/w320/hn.png" },
+    { land:"Mexiko", hauptstadt:"Mexiko-Stadt", flagge:"https://flagcdn.com/w320/mx.png" },
+    { land:"Nicaragua", hauptstadt:"Managua", flagge:"https://flagcdn.com/w320/ni.png" },
+    { land:"Panama", hauptstadt:"Panama-Stadt", flagge:"https://flagcdn.com/w320/pa.png" },
+    { land:"Paraguay", hauptstadt:"Asunción", flagge:"https://flagcdn.com/w320/py.png" },
+    { land:"Peru", hauptstadt:"Lima", flagge:"https://flagcdn.com/w320/pe.png" },
+    { land:"Spanien", hauptstadt:"Madrid", flagge:"https://flagcdn.com/w320/es.png" },
+    { land:"Uruguay", hauptstadt:"Montevideo", flagge:"https://flagcdn.com/w320/uy.png" },
+    { land:"Venezuela", hauptstadt:"Caracas", flagge:"https://flagcdn.com/w320/ve.png" }
+];
+
+let index;
+let score = 0;
+let answered = false;
+
+function updateScore() {
+    document.getElementById("score").innerHTML = "Punkte: " + score;
+}
+
+function nextQuestion() {
+    index = Math.floor(Math.random() * countries.length);
+    document.getElementById("question").innerHTML = `Wie heißt die Hauptstadt von <b>${countries[index].land}</b>?`;
+    document.getElementById("flag").src = countries[index].flagge;
+    document.getElementById("flag").style.display = "block";
+    document.getElementById("feedback").innerHTML = "";
+    document.getElementById("answerInput").value = "";
+    answered = false;
+}
+
+function checkAnswer() {
+    if (answered) return;
+    let antwort = document.getElementById("answerInput").value.trim();
+    if (!antwort) return;
+    if (antwort.toLowerCase() === countries[index].hauptstadt.toLowerCase()) {
+        document.getElementById("feedback").innerHTML = "✔️ Richtig!";
+        score++;
+    } else {
+        document.getElementById("feedback").innerHTML = "❌ Falsch!";
+        score = Math.max(0, score - 1);
+    }
+    updateScore();
+    answered = true;
+}
+
+function showSolution() {
+    document.getElementById("feedback").innerHTML = `➡️ Die Hauptstadt ist: <b>${countries[index].hauptstadt}</b>.`;
+    answered = true;
+}
+
+nextQuestion();
+</script>
+</body>
+</html>
